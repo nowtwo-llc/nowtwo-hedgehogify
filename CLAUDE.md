@@ -169,8 +169,9 @@ to the public registry. Load-bearing details:
   sets. Only `access: public` belongs there — scoped packages default to restricted and fail
   with a 402 on a free npm org.
 - npm uses **trusted publishing (OIDC)**, not a token. That needs `id-token: write`, the
-  `npm-publish` environment, Node >= 22.14.0, and npm >= 11.5.1 — hence the explicit
-  `npm install -g npm@latest` step, since setup-node still ships npm 10.x. Provenance is
+  `npm-publish` environment, Node >= 22.14.0, and npm >= 11.5.1 — hence the
+  "Install a newer npm" step, since setup-node still ships npm 10.x. It goes into its own folder,
+  because the bundled npm breaks when it replaces itself. Provenance is
   attached automatically; there is no `--provenance` flag and no `NPM_TOKEN` secret.
 - The `npm-publish` environment name must match the "Environment" field on the trusted
   publisher at npmjs.com. GitHub puts it in the OIDC claim and npm rejects a mismatch.
